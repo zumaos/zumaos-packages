@@ -1,0 +1,25 @@
+#!/bin/sh
+# postinst script for zumaos-branding
+#
+# This script runs after the package is installed.
+# It compiles the GSettings schemas so our overrides take effect.
+
+set -e
+
+case "$1" in
+    configure)
+        # Compile GSettings schemas to apply our overrides
+        if command -v glib-compile-schemas >/dev/null 2>&1; then
+            echo "Compiling GSettings schemas..."
+            glib-compile-schemas /usr/share/glib-2.0/schemas/ || true
+        fi
+        ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+    *)
+        echo "postinst called with unknown argument '$1'" >&2
+        exit 1
+        ;;
+esac
+
+exit 0

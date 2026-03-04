@@ -1,0 +1,77 @@
+# Zuma OS GNOME Desktop Branding Overrides
+# =========================================
+# This file sets GNOME default settings for Zuma OS.
+# Located in /usr/share/glib-2.0/schemas/
+# The "90" prefix means it overrides defaults (00-89) but can be
+# overridden by local admin settings (91-99).
+#
+# After editing, run: sudo glib-compile-schemas /usr/share/glib-2.0/schemas/
+
+# Desktop Background
+[org.gnome.desktop.background]
+picture-options='zoom'
+picture-uri='file:///usr/share/backgrounds/zumaos/wallpaper.jpg'
+picture-uri-dark='file:///usr/share/backgrounds/zumaos/wallpaper-dark.jpg'
+primary-color='#1a1a2e'
+secondary-color='#16213e'
+color-shading-type='solid'
+
+# Lock Screen / Screensaver
+[org.gnome.desktop.screensaver]
+picture-options='zoom'
+picture-uri='file:///usr/share/backgrounds/zumaos/wallpaper.jpg'
+primary-color='#1a1a2e'
+secondary-color='#16213e'
+lock-delay=uint32 0
+
+# Interface / Theme Settings
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='Adwaita-dark'
+icon-theme='Adwaita'
+cursor-theme='Adwaita'
+font-name='Cantarell 11'
+document-font-name='Cantarell 11'
+monospace-font-name='Source Code Pro 10'
+enable-animations=true
+clock-show-weekday=true
+
+# Window Manager Preferences
+[org.gnome.desktop.wm.preferences]
+titlebar-font='Cantarell Bold 11'
+button-layout=':minimize,maximize,close'
+
+# GNOME Shell Favorites (Dock Apps)
+[org.gnome.shell]
+favorite-apps=['org.gnome.Nautilus.desktop', 'org.gnome.Terminal.desktop', 'firefox-esr.desktop', 'org.gnome.Settings.desktop', 'calamares.desktop']
+
+# Power Settings
+[org.gnome.settings-daemon.plugins.power]
+sleep-inactive-ac-type='nothing'
+sleep-inactive-battery-timeout=1800
+
+# Session / Idle Settings
+[org.gnome.desktop.session]
+idle-delay=uint32 300
+
+# Privacy Settings
+[org.gnome.desktop.privacy]
+remember-recent-files=true
+remove-old-temp-files=true
+remove-old-trash-files=true
+old-files-age=uint32 30
+
+# Sound Settings
+[org.gnome.desktop.sound]
+theme-name='freedesktop'
+event-sounds=true
+
+# File Manager (Nautilus) Settings
+[org.gnome.nautilus.preferences]
+default-folder-viewer='icon-view'
+show-hidden-files=false
+
+# Mutter (Window Manager) Settings
+[org.gnome.mutter]
+edge-tiling=true
+dynamic-workspaces=true

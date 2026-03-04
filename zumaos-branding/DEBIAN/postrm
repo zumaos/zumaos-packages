@@ -1,0 +1,25 @@
+#!/bin/sh
+# postrm script for zumaos-branding
+#
+# This script runs after the package is removed.
+# It recompiles schemas to remove our overrides.
+
+set -e
+
+case "$1" in
+    remove|purge)
+        # Recompile schemas after removal
+        if command -v glib-compile-schemas >/dev/null 2>&1; then
+            echo "Recompiling GSettings schemas..."
+            glib-compile-schemas /usr/share/glib-2.0/schemas/ || true
+        fi
+        ;;
+    upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+        ;;
+    *)
+        echo "postrm called with unknown argument '$1'" >&2
+        exit 1
+        ;;
+esac
+
+exit 0

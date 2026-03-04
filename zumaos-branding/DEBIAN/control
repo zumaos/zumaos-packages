@@ -1,0 +1,12 @@
+Package: zumaos-branding
+Architecture: all
+Version: 1.0
+Section: misc
+Maintainer: Michael Shekwolo <mickienorman5@gmail.com>
+Priority: optional
+Standards-Version: 4.7.0
+Depends: desktop-base, gnome-shell
+Description: Zuma OS GNOME desktop branding and defaults
+ This package provides Zuma OS branding for the GNOME desktop environment.
+ It includes default wallpaper settings, theme preferences, and other
+ GNOME Shell customizations that give Zuma OS its distinctive look and feel.

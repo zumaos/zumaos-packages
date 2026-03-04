@@ -1,0 +1,8 @@
+Package: calamares-settings-zumaos
+Architecture: all
+Version: 1.0
+Section: misc
+Maintainer: Local user <root@localhost>
+Priority: optional
+Standards-Version: 4.7.0
+Description: ZumaoS
